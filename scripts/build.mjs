@@ -4,6 +4,7 @@ await mkdir('dist', { recursive: true });
 for (const file of ['index.html', 'projects.html', 'resume.html', 'styles.css', 'app.js', 'resume-viewer.js', 'resume.css', '404.html', 'robots.txt', 'sitemap.xml']) await copyFile(file, `dist/${file}`);
 await cp('assets', 'dist/assets', { recursive: true });
 await cp('projects', 'dist/projects', { recursive: true });
+await cp('yours-truly', 'dist/yours-truly', { recursive: true });
 await rm('vendor/pdfjs', { recursive: true, force: true });
 await mkdir('vendor/pdfjs', { recursive: true });
 for (const file of ['pdf', 'pdf.worker']) await copyFile(`node_modules/pdfjs-dist/build/${file}.mjs`, `vendor/pdfjs/${file}.js`);
